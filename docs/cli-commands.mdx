@@ -1,0 +1,149 @@
+---
+title: CLI Commands
+description: Reference guide for deeepSpace CLI commands
+sidebar:
+  order: 1
+---
+
+This guide provides a comprehensive reference for all deeepSpace CLI commands.
+
+## Version Commands
+
+### Pull Commands
+
+Pull commands allow you to fetch specific versions of your design system components and styles.
+
+```bash
+# Pull everything from a specific version
+deeep pull --version <version>
+
+# Pull latest colors
+deeep pull -v latest colors
+
+# Pull a specific component from a specific version
+deeep pull -v <version> -c <component_name>
+
+# Pull typography from a specific version
+deeep pull -v <version> typography
+```
+
+#### Options
+
+- `--version`, `-v`: Specify the version to pull from
+- `-c`: Specify a component name
+- `latest`: Use the latest version available
+
+## Project Commands
+
+### Project Management
+
+```bash
+# Initialize a new project or connect to an existing one
+deeep init
+
+# Check connection status
+deeep status
+
+# List components and assets in your project
+deeep ls
+```
+
+### List Components and Assets
+
+The `deeep ls` command displays a comprehensive list of all components and assets that are available in your deeepSpace project:
+
+```bash
+deeep ls
+```
+
+This command shows:
+- All components available in your project
+- Assets and resources
+- Current version information for each item
+- Sync status (whether the local version matches deeepSpace)
+
+#### Options
+- `--json`: Output the list in JSON format for programmatic use
+- `--filter`: Filter components by type or status (e.g., `--filter="components"` or `--filter="not-synced"`)
+
+Example output:
+```bash
+Components
+├── Button (v1.2.0) ✓
+├── Card (v1.0.0) ✓
+├── Navigation (v1.1.0) !
+└── Footer (v1.0.0) ✓
+
+Assets
+├── Icons/
+│   ├── home.svg ✓
+│   └── menu.svg ✓
+└── Images/
+    └── logo.png ✓
+
+✓ = synced with deeepSpace
+! = newer version available
+```
+
+## Style Guide Commands
+
+### Colors and Typography
+
+```bash
+# Pull latest colors
+deeep pull colors
+
+# Pull latest typography
+deeep pull typography
+
+# Pull specific version of colors
+deeep pull -v <version> colors
+
+# Pull specific version of typography
+deeep pull -v <version> typography
+```
+
+## Common Options
+
+Most commands support these common options:
+
+- `--help`, `-h`: Show help information
+- `--verbose`, `-v`: Show detailed output
+- `--quiet`, `-q`: Suppress non-error messages
+- `--no-color`: Disable colored output
+
+## Examples
+
+### Basic Usage
+
+```bash
+# Initialize a new project or connect to an existing one
+deeep init
+
+# Pull latest components
+deeep pull
+
+# Pull specific version
+deeep pull -v 1.2.0
+
+# Pull specific component
+deeep pull -c button
+
+# Pull colors from specific version
+deeep pull -v 1.2.0 colors
+```
+
+## Error Handling
+
+If you encounter any errors while using the CLI:
+
+1. Check the error message for specific details
+2. Verify your connection status with `deeep status`
+3. Ensure you have the correct permissions
+4. Check the [Error Codes Reference](/reference/error-codes) for more information
+
+## Next Steps
+
+- Learn about the [project settings configuration](/reference/project-settings) to customize your project settings
+- Understand how to [manage your project versions](/guides/versions)
+- Explore [automated workflows](/guides/automation) for your design system 

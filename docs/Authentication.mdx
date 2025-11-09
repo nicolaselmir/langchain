@@ -1,0 +1,85 @@
+---
+title: Authentication
+description: Authenticate to the deeepCLI.
+sidebar:
+  order: 2
+---
+import Alert from '../../../Components/Alert/Alert.astro';
+
+Authentication connects your local development environment with deeepSpace, enabling secure access to your design components and project settings.
+
+<Alert type="note" title="Before You Begin">
+Make sure you have:
+- A deeepSpace account (sign up at [app.deeepspace.com](https://app.deeepspace.com) if needed)
+- deeepCLI installed on your machine ([Installation Guide](/guides/installation))
+</Alert>
+
+## Getting Started
+
+### Logging In
+
+The authentication process uses email verification to ensure secure access to your deeepSpace account. Here's how to get started:
+
+1. Start the authentication process:
+
+```bash
+deeep auth
+```
+
+2. Enter your deeepSpace email when prompted:
+
+```bash
+email: you@email.com
+```
+
+3. Check your inbox for the verification code and enter it:
+
+```bash
+Please provide the code you received in your email: 118836
+You logged in successfully!
+```
+
+Once authenticated, your credentials are securely stored locally, allowing deeepCLI to access your deeepSpace projects and components.
+
+## Account Management
+
+### Checking Authentication Status
+
+You can verify your current authentication status at any time:
+
+```bash
+deeep whoami
+```
+
+### Logging Out
+
+To log out and remove stored credentials:
+
+```bash
+deeep logout
+```
+
+Remember to log out when using shared or public computers to protect your account access.
+
+## Troubleshooting
+
+Common authentication issues and solutions:
+
+#### No verification code received
+- Check your spam folder
+- Try requesting a new code by running `deeep auth` again
+
+#### Invalid code error
+- Make sure you're using the most recent code sent to your email
+
+#### Session expired
+- Simply run `deeep auth` again to get a fresh session
+
+## Next Steps
+
+Now that you're authenticated, you can:
+1. Connect to your deeepSpace projects - see the [Connect Project](/guides/connect) guide
+2. Start pulling design components into your codebase
+3. Access your team's shared design system
+
+Ready to connect your first project? Head over to the [Connect Project](/guides/connect) guide for detailed instructions.

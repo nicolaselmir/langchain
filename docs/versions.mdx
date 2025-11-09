@@ -1,0 +1,107 @@
+---
+title: Versioning
+description: Learn how versioning works in deeepSpace and how to manage different versions of your design system.
+sidebar:
+  order: 5
+---
+import Alert from '../../../Components/Alert/Alert.astro';
+
+deeepSpace provides a robust versioning system that helps you track and manage changes to your design system. This includes project versions, component versions, and style guide versions.
+
+## Prerequisites
+
+Before diving into versioning, ensure you understand how to:
+- [Generate code](/guides/generate) from your design system
+- [Connect](/guides/connect) your project to deeepSpace
+- Push changes using the [Figma plugin](https://deeepspace.com/products/figma-plugin)
+
+## Understanding Version Types
+
+### Project Versions
+
+Project versions are created from the deeepSpace web interface. They represent major milestones in your design system's evolution.
+
+<Alert type="tip" title="Creating Project Versions" cta={{ href: "https://app.deeepspace.com", text: "Create a Project Version" }}>
+  Project versions can be created through the deeepSpace web interface. This allows you to:
+  - Create snapshots of your project at specific points in time
+  - Add version descriptions and tags
+  - Compare different versions
+  - Roll back to previous versions if needed
+</Alert>
+
+### Component Versions
+
+Component versions are automatically created whenever you push changes to a component through the Figma plugin:
+
+1. Make changes to a component in Figma
+2. Push the changes using the Figma plugin
+3. A new version is automatically created for that component
+4. Pull the updated component using `deeep pull -c component_name`
+
+### Style Guide Versions
+
+Style guide versions (colors and typography) are also automatically versioned when pushed through the Figma plugin:
+
+1. Update colors or typography in Figma
+2. Push the changes using the Figma plugin
+3. A new style guide version is automatically created
+4. Pull the updated styles using `deeep pull colors` or `deeep pull typography`
+
+## Working with Versions
+
+### Pulling Specific Versions
+
+To pull code from a specific version:
+
+```bash
+deeep pull --version 1.2.0        # Pull everything from version 1.2.0
+deeep pull -v latest colors       # Pull latest colors
+deeep pull -v 2.1.0 -c button    # Pull button component from version 2.1.0
+```
+
+### Version Management
+
+<Alert type="tip" title="Best Practices">
+- Use project versions for major releases
+- Let component versions track incremental changes
+- Keep style guide versions in sync with your design system
+</Alert>
+
+## Version Control Workflows
+
+### Project Version Control
+
+1. Create a new project version in deeepSpace web interface
+2. Document the changes and improvements
+3. Tag the version with a meaningful name
+4. Use this version for production releases
+
+### Component Version Control
+
+1. Components are automatically versioned on push
+2. Each push creates a new version
+3. Track component changes through the version history
+4. Use version flags to pull specific component versions
+
+### Style Guide Version Control
+
+1. Style guide changes create new versions automatically
+2. Colors and typography are versioned together
+3. Track style changes through version history
+4. Use version flags to pull specific style versions
+
+## Troubleshooting
+
+If you encounter version-related issues:
+
+- Verify the version exists in deeepSpace
+- Check if you have access to the version
+- Ensure you're using the correct version syntax
+- Review the [Error Codes Reference](/reference/error-codes)
+
+## Next Steps
+
+Now that you understand versioning:
+1. Set up your [versioning strategy](/guides/versioning-strategy)
+2. Learn about [automated workflows](/guides/automation)
+3. Explore [team collaboration](/guides/collaboration) features 

@@ -1,0 +1,168 @@
+---
+title: Connect Project
+description: Connect your codebase to the deeepSpace.
+sidebar:
+  order: 3
+---
+import Alert from '../../../Components/Alert/Alert.astro';
+
+After authenticating deeepCLI, it's time to link it to a deeepSpace project. This connection enables you to effortlessly synchronize your local codebase with design components stored in deeepSpace.
+
+## Prerequisites
+
+Before connecting your project, ensure you have:
+- Successfully [installed](/guides/installation) deeepCLI
+- [Authenticated](/guides/authentication) with your deeepSpace account
+- Created a project in deeepSpace at [app.deeepspace.com](https://app.deeepspace.com)
+- Initialized your local codebase (if using a framework)
+- A GitHub repository for your project (each deeepSpace project is connected to a GitHub repo)
+
+<Alert type="note" title="New to deeepSpace?">
+If you haven't created a project yet, visit [app.deeepspace.com](https://app.deeepspace.com) to create one before proceeding with the connection process.
+</Alert>
+
+## Getting Started
+
+### Using the Initialization Command
+
+To establish this connection, navigate to your project's root directory and run:
+
+<Alert type="tip" title="GitHub Repository Connection">
+Each deeepSpace project is automatically connected to a GitHub repository. This connection enables seamless synchronization between your design system in deeepSpace and your codebase, allowing for version control and collaborative development.
+</Alert>
+
+```bash
+deeep init
+```
+
+The initialization command will:
+1. Scan your current directory
+2. Present a list of your deeepSpace projects
+3. Create necessary configuration files
+4. Set up the project structure
+
+### Project Selection
+
+When you run the command, you'll see an interactive prompt:
+
+```bash
+$ deeep init
+
+? Select a deeepSpace project:
+❯ Project A
+  Project B
+  Project C
+```
+
+Use the arrow keys to navigate and Enter to select your project.
+
+## Configuration
+
+### Project Settings
+
+After connecting, deeepCLI creates a `deeep.json` configuration file in your project root:
+
+```json
+{
+  "project": {
+    "name": "My Awesome Project",
+    "uuid": "550e8400-e29b-41d4-a716-446655440000",
+    "projectSettings": {
+      "framework": "react",
+      "styling": "scss",
+      "language": "ts",
+      "styleMode": "external",
+      "unit": "px"
+    },
+    "version": "1.0",
+    "components": {
+      "Button": "1.0",
+      "Card": "1.0",
+      "NavBar": "1.0"
+    }
+  }
+}
+```
+
+The configuration file contains:
+- `project.name`: The name of your deeepSpace project
+- `project.uuid`: Unique identifier for your project
+- `project.projectSettings`: Your project's configuration:
+  - `framework`: The frontend framework being used (e.g., "react")
+  - `styling`: CSS preprocessing method (e.g., "scss")
+  - `language`: Programming language (e.g., "ts" for TypeScript)
+  - `styleMode`: How styles are managed (e.g., "external")
+  - `unit`: Default measurement unit (e.g., "px")
+- `project.version`: Current project version
+- `project.components`: List of components and their versions
+
+For a full reference of all available options in `deeep.json`, visit the [Project Settings Reference](/reference/project-settings) page.
+
+## Project Management
+
+### Reconnecting to a Different Project
+
+To switch to a different project:
+
+```bash
+deeep init --force
+```
+
+### Checking Connection Status
+
+Verify your project connection:
+
+```bash
+deeep status
+```
+
+This will display your project status information:
+
+```bash
+Project Status
+==================================================
+
+Project Name: My Project
+Workspace: Default Space
+
+Project Settings
+──────────────────────────────
+Framework:   next
+Styling:     tailwind
+Language:    typescript
+Style Mode:  inline
+
+Version Information
+──────────────────────────────
+Current Version:     1.0
+Style Guide Version: 2.0
+
+==================================================
+```
+
+### Troubleshooting
+
+If you encounter any issues during the connection process:
+
+#### Project not found
+- Verify you're in the correct directory
+- Check if you're logged in with the correct account
+- Ensure the project exists in deeepSpace
+
+#### Permission denied
+- Verify your project access permissions
+- Contact your project administrator if needed
+
+#### Configuration errors
+- Delete the existing `deeep.json` file
+- Run `deeep init` again
+- If issues persist, consult our [Error Codes Reference](/reference/error-codes)
+
+## Next Steps
+
+Now that your project is connected, you can:
+1. [Generate code](/guides/generate) from your deeepSpace designs
+2. [Sync components](/guides/sync) between deeepSpace and your codebase
+3. [Manage versions](/guides/versions) of your design system
+
+Need help? Check our [Error Codes Reference](/reference/error-codes) for detailed troubleshooting.

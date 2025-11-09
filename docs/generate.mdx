@@ -1,0 +1,149 @@
+---
+title: Generate Code
+description: Pull generated code from your design systems on deeepSpace.
+sidebar:
+  order: 4
+---
+import Alert from '../../../Components/Alert/Alert.astro';
+
+deeepSpace automatically generates production-ready code from your design system. This includes typography, colors, assets, and component code that was previously pushed from the [Figma plugin](https://deeepspace.com/products/figma-plugin). Use this guide to learn how to pull and integrate this generated code into your project.
+
+## Getting Started
+
+Before using the `deeep pull` command, ensure your environment is properly set up and you have the necessary permissions to access your deeepSpace project. Make sure you've pushed your latest design changes using the [Figma plugin](https://deeepspace.com/products/figma-plugin) before pulling the code.
+
+<Alert type="note" title="Before You Begin">
+Make sure you have:
+- Successfully [installed](/guides/installation) deeepCLI
+- [Authenticated](/guides/authentication) with your deeepSpace account
+- [Connected](/guides/connect) your project to deeepSpace
+</Alert>
+
+## Command Reference
+
+The `deeep pull` command is your primary tool for downloading generated code from deeepSpace. Before pulling code, you can use the `deeep ls` command to view all available components and assets in your project:
+
+```bash
+deeep ls                     # List all components and assets
+deeep ls --filter="components"  # List only components
+```
+
+The `deeep pull` command offers flexibility in pulling specific components, versions, or types of code, while also providing a simple way to pull everything at once. Remember that the code you're pulling was generated from your Figma designs pushed through the [Figma plugin](https://deeepspace.com/products/figma-plugin).
+
+<Alert type="tip" title="Quick Start">
+To pull all code from your deeepSpace project, simply run:
+```bash
+deeep pull
+```
+This will download all typography, colors, components, and assets in one command.
+</Alert>
+
+### Basic Usage
+
+The `deeep pull` command downloads generated code from your deeepSpace design system. By default, it pulls everything:
+
+```bash
+deeep pull                    # Pull all code (typography, colors, assets, components)
+deeep pull [-h] [-c COMPONENT_NAME] [--version VERSION] {typography,colors,assets,components}
+```
+
+### Command Options
+
+- `-h, --help`: Display the help message with all available options and examples
+- `-c, --component_name`: Pull a specific component instead of all components. For example:
+  ```bash
+  deeep pull -c button  # Pull only the button component
+  deeep pull -c navbar  # Pull only the navbar component
+  ```
+- `--version, -v`: Pull a specific version of your design system. This is helpful when you need to:
+  - Roll back to a previous version
+  - Test a specific version in development
+  - Ensure consistency across environments
+  ```bash
+  deeep pull --version 1.2.0  # Pull everything from version 1.2.0
+  deeep pull -v latest       # Pull the latest version of everything
+  ```
+
+### Available Subcommands
+
+The following subcommands allow you to pull specific types of code from your deeepSpace project:
+
+#### Typography
+```bash
+deeep pull typography
+```
+Pulls all typography-related code:
+- Text styles and their variants
+- Font families and weights
+- Font sizes and line heights
+- Letter spacing and text transforms
+- Typography design tokens
+
+#### Colors
+```bash
+deeep pull colors
+```
+Pulls all color-related code:
+- Color palettes and scales
+- Brand colors and their variants
+- Semantic colors (primary, secondary, etc.)
+- Dark/light mode color schemes
+- Color design tokens
+
+#### Assets
+```bash
+deeep pull assets
+```
+Pulls all asset-related code:
+- Icons and icon libraries
+- Images and SVGs
+- Component-specific assets
+- Asset design tokens
+- Asset metadata
+
+#### Components
+```bash
+deeep pull components
+```
+Pulls all component-related code:
+- React component implementations
+- Component styles and variants
+- Component documentation
+- Component dependencies
+- Component design tokens
+
+<Alert type="note" title="Default Behavior">
+When you run `deeep pull` without any subcommands, it pulls all code types (typography, colors, assets, and components) at once. Use subcommands only when you need to pull specific types of code.
+</Alert>
+
+## Workflow
+
+### Daily Development Process
+
+1. Update designs in Figma and sync to deeepSpace using the [Figma plugin](https://deeepspace.com/products/figma-plugin)
+2. Pull latest generated code with `deeep pull [code-type]`
+3. Integrate updated code into your codebase
+
+### Best Practices
+
+- Keep your Figma designs in sync with deeepSpace using the plugin
+- Pull code regularly to stay in sync with design updates
+- Use version control to manage design system changes
+- Test generated code in development before production
+- Keep your deeepCLI updated for the latest features
+
+## Troubleshooting
+
+If you encounter issues while pulling code:
+
+- Verify your project connection with `deeep project`
+- Check for design updates in deeepSpace
+- Ensure you have the latest version of deeepCLI
+- Review our [Error Codes Reference](/reference/error-codes)
+
+## Next Steps
+
+Now that you can pull generated code:
+1. [Sync components](/guides/sync) between deeepSpace and your codebase
+2. [Manage versions](/guides/versions) of your design system
+3. Set up [automated workflows](/guides/automation) for your team 

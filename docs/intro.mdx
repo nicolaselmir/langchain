@@ -1,0 +1,100 @@
+---
+title: Introduction
+description: Welcome to deeepSpace - Transform your Figma designs into production-ready code.
+sidebar:
+  order: 0
+---
+import Alert from '../../../Components/Alert/Alert.astro';
+import { Card, CardGrid } from '../../../Components/Card/Card';
+import Tag from '../../../Components/Tag/Tag.jsx';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import { Lightbulb, Sparkles, AlertTriangle, Ban, Bolt, RefreshCw, CheckCircle2, Lock, Code2, GitBranch, Laptop, Pen, Pencil, Rocket, Download } from 'lucide-react';
+
+## Welcome to deeepSpace 🚀
+
+deeepSpace is your all-in-one solution for transforming Figma designs into production-ready code. Our platform bridges the gap between design and development, ensuring perfect consistency between your design system and codebase.
+
+<Alert type="tip" title="Did you know?">
+deeepSpace can save your team up to 80% of the time usually spent on design-to-code handoff!
+</Alert>
+
+## Core Benefits
+
+<CardGrid>
+  <Card title="For Designers" icon="✏️">
+    Design naturally in Figma and push updates instantly. Watch your designs transform into code while maintaining perfect design system consistency.
+  </Card>
+  <Card title="For Developers" icon="💻">
+    Get production-ready components directly in your IDE. Focus on building features with clean, typed code generated automatically.
+  </Card>
+  <Card title="For Teams" icon="🚀">
+    Keep design and code in perfect sync with built-in version control and seamless collaboration tools.
+  </Card>
+</CardGrid>
+
+## Getting Started
+
+### Quick Installation
+
+<Tabs>
+  <TabItem label="macOS/Linux" icon="laptop">
+    ```bash
+    # Install deeepCLI and start using
+    curl -sSL https://cloud.deeepspace.com/deeep-cli/deeep.sh | sh
+    ```
+  </TabItem>
+  <TabItem label="Windows" icon="windows">
+    ```powershell
+    # Install deeepCLI and start using
+    iwr https://cloud.deeepspace.com/deeep-cli/windows/deeep.ps1 -useb | iex
+    ```
+  </TabItem>
+</Tabs>
+
+<Alert type="note" title="New to deeepSpace?">
+[Create a free account](https://app.deeepspace.com/signup) to get started.
+</Alert>
+
+### Simple Workflow
+
+<CardGrid>
+  <Card title="1. Design" iconName="Pencil">
+    Create your components in Figma as usual.
+  </Card>
+  <Card title="2. Push" iconName="Rocket">
+    Sync your designs using our Figma plugin.
+  </Card>
+  <Card title="3. Code" iconName="Download">
+    View available components with `deeep ls`, then pull ready-to-use components into your codebase.
+  </Card>
+</CardGrid>
+
+## Choose Your Path
+
+<CardGrid>
+  <Card title="For Designers" iconName="Pencil">
+    1. [Install Figma Plugin](/guides/figma-plugin)
+    2. [Connect Design System](/guides/connect)
+    3. [Push Components](/guides/push)
+  </Card>
+  <Card title="For Developers" iconName="Laptop">
+    1. [Install deeepCLI](/guides/installation)
+    2. [Setup Project](/guides/connect)
+    3. [Pull Components](/guides/generate)
+  </Card>
+</CardGrid>
+
+## Need Help?
+
+<Alert type="tip" title="Support Channels">
+- 💬 [Discord Community](https://discord.gg/deeepspace)
+- 📧 [Email Support](mailto:support@deeepspace.com)
+- 🎥 [Video Tutorials](https://deeepspace.com/tutorials)
+</Alert>
+
+## Next Steps
+
+Ready to transform your design workflow?
+1. [Install deeepCLI](/guides/installation)
+2. [Connect Your Project](/guides/connect)
+3. [Learn About Versioning](/guides/versions)

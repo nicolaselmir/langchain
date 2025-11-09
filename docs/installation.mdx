@@ -1,0 +1,125 @@
+---
+title: Installation Guide
+description: Install the deeepCLI on your machine.
+sidebar:
+  order: 1
+---
+import { Tabs, TabItem, Card, CardGrid } from '@astrojs/starlight/components';
+import Alert from '../../../Components/Alert/Alert.astro';
+
+deeepCLI is a powerful command-line tool that connects your local development environment to deeepSpace, allowing you to effortlessly pull your Figma designs as production-ready code. This guide will walk you through installing deeepCLI on your machine so you can start generating code from your design system.
+
+## Getting Started
+
+### Installation Methods
+
+<Tabs>
+  <TabItem value="mac" label="MAC OS">
+    #### macOS Installation
+    
+    Open your terminal and run:
+
+    ```bash
+    curl -sSL https://cloud.deeepspace.com/deeep-cli/deeep.sh | sh
+    ```
+
+    This script will:
+    - Check system requirements
+    - Install necessary dependencies
+    - Configure your environment
+    - Add deeepCLI to your PATH
+  </TabItem>
+
+  <TabItem value="linux" label="LINUX">
+    #### Linux Installation
+    
+    Open your terminal and run:
+
+    ```bash
+    curl -sSL https://cloud.deeepspace.com/deeep-cli/deeep.sh | sh
+    ```
+  </TabItem>
+  
+  <TabItem value="windows" label="WINDOWS">
+    #### Windows Installation
+
+    1. Download our Windows installer:
+    
+    [Download deeepSetup.exe](https://cloud.deeepspace.com/deeep-cli/windows/latest/deeep.exe)
+
+    2. Run the installer:
+    - Double-click the downloaded `deeepSetup.exe`
+    - Follow the installation wizard
+    - Choose your installation directory
+    - Allow the installer to add deeepCLI to your PATH
+  </TabItem>
+</Tabs>
+
+## Verification
+
+### Checking Installation
+
+After installation completes, verify that deeepCLI is properly installed:
+
+```bash
+deeep -v
+```
+
+You should see something like:
+```bash
+deeepCLI v1.2.0
+```
+
+If the `deeep` command is not found, close and reopen your terminal to refresh your PATH.
+
+<Alert type="tip" title="First Time Setup">
+After installation, you'll need to:
+1. Verify the installation with `deeep -v`
+2. Authenticate with your account ([Authentication Guide](/guides/authentication))
+3. Connect to your first project ([Connect Guide](/guides/connect))
+</Alert>
+
+## Maintenance
+
+### Updating deeepCLI
+
+To update to the latest version:
+
+```bash
+deeep update
+```
+
+### Uninstalling
+
+If you need to remove deeepCLI:
+
+<Tabs>
+  <TabItem value="mac" label="MAC OS">
+    ```bash
+    deeep uninstall
+    ```
+  </TabItem>
+  <TabItem value="linux" label="LINUX">
+    ```bash
+    deeep uninstall
+    ```
+  </TabItem>
+  <TabItem value="windows" label="WINDOWS">
+    Use Windows Settings > Apps > Apps & features > deeepCLI > Uninstall
+  </TabItem>
+</Tabs>
+
+## Troubleshooting
+
+If you encounter installation issues:
+
+- **Permission errors**: Try running the installation with sudo (Linux/macOS)
+- **PATH issues**: Restart your terminal after installation
+- **Installation fails**: Check our [Error Codes Reference](/reference/error-codes)
+
+## Next Steps
+
+Now that you have deeepCLI installed:
+1. [Authenticate](/guides/authentication) with your deeepSpace account
+2. [Connect your first project](/guides/connect)
+3. Start [generating code](/guides/generate) from your designs

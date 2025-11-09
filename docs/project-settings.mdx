@@ -1,0 +1,150 @@
+---
+title: Project Settings Reference
+description: Complete guide to deeepCLI project configuration and settings.
+sidebar:
+  order: 2
+---
+
+import Tag from '../../../Components/Tag/Tag.jsx';
+
+
+The `deeep.json` file is the main configuration file for your deeepSpace project. It contains all the settings needed to connect and manage your design system.
+
+## Configuration Structure
+
+```json
+{
+  "project": {
+    "name": "My Awesome Project",
+    "uuid": "550e8400-e29b-41d4-a716-446655440000",
+    "projectSettings": {
+      "framework": "react",
+      "styling": "scss",
+      "language": "ts",
+      "styleMode": "external",
+      "unit": "px"
+    },
+    "version": "1.0",
+    "components": {
+      "Button": "1.0",
+      "Card": "1.0",
+      "NavBar": "1.0"
+    }
+  }
+}
+```
+
+## Project Settings Fields
+
+| Field                                 | Type   | Description                                                                 |
+|----------------------------------------|--------|-----------------------------------------------------------------------------|
+| `project.name`                        | string | The name of your deeepSpace project                                         |
+| `project.uuid`                        | string | Unique identifier for your project                                          |
+| `project.version`                     | string | Current version of your project                                             |
+| `project.components`                  | object | List of components and their versions                                       |
+| `project.projectSettings.framework`    | string | The frontend framework being used (e.g., "react")                           |
+| `project.projectSettings.styling`      | string | CSS preprocessing method (e.g., "scss")                                     |
+| `project.projectSettings.language`     | string | Programming language (e.g., "ts" for TypeScript)                            |
+| `project.projectSettings.styleMode`    | string | How styles are managed (e.g., "external")                                   |
+| `project.projectSettings.unit`         | string | Default measurement unit (e.g., "px")                                       |
+
+## Supported Options
+
+### Frameworks
+
+| Option Name                | Value         | Description                                                                 |
+|---------------------------|--------------|-----------------------------------------------------------------------------|
+| React                     | react         | The most popular JavaScript library for building user interfaces.            |
+| Vue <Tag>soon</Tag>       | vue           | A progressive JavaScript framework known for its simplicity and flexibility. |
+| React Native              | react-native  | Build native mobile apps using React for iOS and Android.                   |
+| Angular <Tag>soon</Tag>   | angular       | Coming soon.                                                                |
+| Svelte <Tag>soon</Tag>    | svelte        | Coming soon.                                                                |
+
+### Style Libraries
+
+| Option Name                          | Value             | Description                                                                                       |
+|--------------------------------------|-------------------|---------------------------------------------------------------------------------------------------|
+| SCSS                                | scss              | Advanced CSS preprocessor with variables, nesting, and mixins.                                    |
+| CSS                                 | css               | Standard styling language for web applications.                                                   |
+| Styled Components <Tag>soon</Tag>    | styled-components | CSS-in-JS library for component-scoped styling in React. Coming soon.                             |
+| Native                              | native            | React Native's built-in styling system using JavaScript objects.                                  |
+
+### Languages
+
+| Option Name | Value | Description                                                                 |
+|-------------|-------|-----------------------------------------------------------------------------|
+| TypeScript  | ts    | Typed superset of JavaScript for improved code quality and developer experience. |
+| JavaScript  | js    | Standard programming language for web development.                          |
+| JSX         | jsx   | JavaScript XML, used for React components.                                  |
+| TSX         | tsx   | TypeScript XML, used for React components.                                  |
+
+### Style Modes
+
+| Option Name                | Value     | Description                                                                 |
+|----------------------------|----------|-----------------------------------------------------------------------------|
+| External                   | external | Styles are defined in separate files and imported into components.           |
+| Internal <Tag>soon</Tag>   | internal | Styles are defined within component files. Coming soon.                      |
+
+### Measurement Units
+
+| Option Name | Value | Description                                                                 |
+|-------------|-------|-----------------------------------------------------------------------------|
+| Pixels      | px    | Absolute unit of measurement for precise control.                            |
+| Rem         | rem   | Relative unit based on the root element's font size for responsive design.   |
+
+## Best Practices
+
+1. **Version Control**: Keep your `deeep.json` file in version control to ensure consistent configuration across your team.
+2. **Project Settings**: Choose settings that match your project's tech stack and requirements.
+3. **Component Versions**: Keep track of component versions to maintain consistency.
+4. **Framework Selection**: Choose the appropriate framework and language settings for your project.
+
+## Example Configurations
+
+### React with TypeScript
+
+```json
+{
+  "project": {
+    "name": "React Design System",
+    "uuid": "550e8400-e29b-41d4-a716-446655440000",
+    "projectSettings": {
+      "framework": "react",
+      "styling": "scss",
+      "language": "ts",
+      "styleMode": "external",
+      "unit": "px"
+    },
+    "version": "1.0",
+    "components": {
+      "Button": "1.0",
+      "Card": "1.0",
+      "NavBar": "1.0"
+    }
+  }
+}
+```
+
+### Vue with SCSS
+
+```json
+{
+  "project": {
+    "name": "Vue Design System",
+    "uuid": "550e8400-e29b-41d4-a716-446655440000",
+    "projectSettings": {
+      "framework": "vue",
+      "styling": "scss",
+      "language": "js",
+      "styleMode": "external",
+      "unit": "px"
+    },
+    "version": "1.0",
+    "components": {
+      "Button": "1.0",
+      "Card": "1.0",
+      "NavBar": "1.0"
+    }
+  }
+}
+``` 
